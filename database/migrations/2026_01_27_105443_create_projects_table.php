@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('title');
             $table->string('slug');
+            $table->string('image')->nullable();
             $table->text('description');
-
+            $table->enum('visibility', ['Zichtbaar', 'Niet Zichtbaar'])->default('Zichtbaar');
             $table->timestamps();
         });
     }
